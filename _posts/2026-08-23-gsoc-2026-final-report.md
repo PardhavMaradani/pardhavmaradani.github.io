@@ -20,7 +20,7 @@ The dashboard provides an easy-to-use interface to monitor and control simulatio
 ![mdadash - MDAnalysis Dashboard](assets/img/gsoc-2026-week-11-cover.png)
 _mdadash - MDAnalysis Dashboard_
 
-A new Python command line tool called [mdadash](https://github.com/MDAnalysis/mdadash) (short for 'MDAnalysis Dashboard') was created and built as part of this project. This is available on both [PyPI](https://pypi.org/project/mdadash/) and [conda-forge](https://anaconda.org/channels/conda-forge/packages/mdadash/overview) and can be installed using `pip install mdadash` or `mamba -c conda-forge install mdadash`. The project [README.md](https://github.com/MDAnalysis/mdadash/blob/main/README.md) provides more installation options depending on the Python environment.
+The dashboard is available as a new Python command line tool called [mdadash](https://github.com/MDAnalysis/mdadash) (short for 'MDAnalysis Dashboard'). The package is available on both [PyPI](https://pypi.org/project/mdadash/) and [conda-forge](https://anaconda.org/channels/conda-forge/packages/mdadash/overview) and can be installed using `pip install mdadash` or `mamba -c conda-forge install mdadash`. The [Getting Started](https://mdadash.readthedocs.io/en/latest/getting_started.html) section of the documentation provides more installation options depending on the Python environment.
 
 [mdadash](https://github.com/MDAnalysis/mdadash) can be launched from the command prompt by passing in a topology file and the URL pointing to a running MD simulation as shown in the example below:
 
@@ -28,7 +28,7 @@ A new Python command line tool called [mdadash](https://github.com/MDAnalysis/md
 mdadash --topology topology.tpr --trajectory imd://localhost:8889
 ```
 
-The dashboard can then be accessed by navigating to [http://127.0.0.1:8000](http://127.0.0.1:8000) using any browser. The project [README.md](https://github.com/MDAnalysis/mdadash/blob/main/README.md) lists all the available command-line options and more details.
+The dashboard can then be accessed by navigating to [http://127.0.0.1:8000](http://127.0.0.1:8000) using any browser. Please see the [Getting Started](https://mdadash.readthedocs.io/en/latest/getting_started.html) section of the documentation for more details.
 
 ## Code
 
