@@ -7,32 +7,32 @@ image:
   path: assets/img/GSoC-Vertical.png
 ---
 
-This is the final report of my GSoC 2026 project [Dashboard for tracking MD simulation progress with the new streaming interface](https://summerofcode.withgoogle.com/programs/2026/projects/DzTMshtu) with [MDAnalysis](https://www.mdanalysis.org) [organization](https://summerofcode.withgoogle.com/programs/2026/organizations/mdanalysis) under the mentorship of [Amru Thirumalaiswamy](https://github.com/amruthesht), [Oliver Beckstein](https://github.com/orbeckst), [Jeremy Leung](https://github.com/jeremyleung521) and [Matthias Heyden](https://github.com/HeydenLabASU).
+This is the final report of my GSoC 2026 project [Dashboard for tracking MD simulation progress with the new streaming interface](https://summerofcode.withgoogle.com/programs/2026/projects/DzTMshtu) with [MDAnalysis organization](https://summerofcode.withgoogle.com/programs/2026/organizations/mdanalysis) under the mentorship of [Amru Thirumalaiswamy], [Oliver Beckstein], [Jeremy Leung] and [Matthias Heyden].
 
 ## Project Overview
 
-Release [2.10.0](https://www.mdanalysis.org/2025/10/26/release-2.10.0/) of [MDAnalysis](https://github.com/MDAnalysis/mdanalysis) introduced [IMDReader](https://docs.mdanalysis.org/stable/documentation_pages/coordinates/IMD.html) which can read running MD simulation data via the [IMDv3 Protocol](https://imdclient.readthedocs.io/en/latest/protocol_v3.html) using [imdclient](https://imdclient.readthedocs.io/en/latest/). This provides live access to simulation data from MD simulation engines like NAMD, LAMMPS and GROMACS that can be analyzed directly using [MDAnalysis](https://github.com/MDAnalysis/mdanalysis) without having to write out large trajectory output files and post-processing them. This is especially useful to analyze fast (sub-picosecond) processes like solvent dynamics (HBs, diffusion), molecular vibrations, friction (force time correlations), etc and detect events (Eg: water / ion flux through membrane) which would otherwise not be possible.
+Release [2.10.0](https://www.mdanalysis.org/2025/10/26/release-2.10.0/) of [MDAnalysis] introduced [IMDReader](https://docs.mdanalysis.org/stable/documentation_pages/coordinates/IMD.html) which can read running MD simulation data via the [IMDv3 Protocol](https://imdclient.readthedocs.io/en/latest/protocol_v3.html) using [imdclient](https://imdclient.readthedocs.io/en/latest/). This provides live access to simulation data from MD simulation engines like NAMD, LAMMPS and GROMACS that can be analyzed directly using [MDAnalysis] without having to write out large trajectory output files and post-processing them. This is especially useful to analyze fast (sub-picosecond) processes like solvent dynamics (HBs, diffusion), molecular vibrations, friction (force time correlations), etc and detect events (Eg: water / ion flux through membrane) which would otherwise not be possible.
 
-This project built a new browser-based real-time dashboard for monitoring, tracking and analyzing running MD simulations using this new streaming interface of [MDAnalysis](https://github.com/MDAnalysis/mdanalysis) as outlined in the [proposal](https://docs.google.com/document/d/15RpauSs3a4uuqOGjbjFhk00vj_ryUT-FUqhz-c9B-Ho/edit?usp=sharing).
+This project built a new browser-based real-time dashboard for monitoring, tracking and analyzing running MD simulations using this new streaming interface of [MDAnalysis] as outlined in the [proposal](https://docs.google.com/document/d/15RpauSs3a4uuqOGjbjFhk00vj_ryUT-FUqhz-c9B-Ho/edit?usp=sharing).
 
 The dashboard provides an easy-to-use interface to monitor and control simulation progress. It provides several built-in analyses that can be easily added and customized to analyze running MD simulations via real-time plots. There is support for simple frame-local analyses as well as advanced time-dependent analyses like autocorrelations or lag-time dependent observables. In addition to built-in analyses, the dashboard provides a simple framework for researchers to add their own custom analyses through a Notebook interface directly from within the dashboard and customize it for their own use cases.
 
 ![mdadash - MDAnalysis Dashboard](assets/img/gsoc-2026-week-11-cover.png)
 _mdadash - MDAnalysis Dashboard_
 
-The dashboard is available as a new Python command line tool called [mdadash](https://github.com/MDAnalysis/mdadash) (short for 'MDAnalysis Dashboard'). The package is available on both [PyPI](https://pypi.org/project/mdadash/) and [conda-forge](https://anaconda.org/channels/conda-forge/packages/mdadash/overview) and can be installed using `pip install mdadash` or `mamba -c conda-forge install mdadash`. The [Getting Started](https://mdadash.readthedocs.io/en/latest/getting_started.html) section of the documentation provides more installation options depending on the Python environment.
+The dashboard is available as a new Python command line tool called [mdadash] (short for 'MDAnalysis Dashboard'). The package is available on both [PyPI](https://pypi.org/project/mdadash/) and [conda-forge](https://anaconda.org/channels/conda-forge/packages/mdadash/overview) and can be installed using `pip install mdadash` or `mamba -c conda-forge install mdadash`. The [Getting Started] section of the documentation provides more installation options depending on the Python environment.
 
-[mdadash](https://github.com/MDAnalysis/mdadash) can be launched from the command prompt by passing in a topology file and the URL pointing to a running MD simulation as shown in the example below:
+[mdadash] can be launched from the command prompt by passing in a topology file and the URL pointing to a running MD simulation as shown in the example below:
 
 ```sh
 mdadash --topology topology.tpr --trajectory imd://localhost:8889
 ```
 
-The dashboard can then be accessed by navigating to [http://127.0.0.1:8000](http://127.0.0.1:8000) using any browser. Please see the [Getting Started](https://mdadash.readthedocs.io/en/latest/getting_started.html) section of the documentation for more details.
+The dashboard can then be accessed by navigating to [http://127.0.0.1:8000](http://127.0.0.1:8000) using any browser. Please see the [Getting Started] section of the documentation for more details.
 
 ## Code
 
-A new GitHub repo was created for this project as a sub-project of the [MDAnalysis](https://github.com/MDAnalysis) org at:
+A new GitHub repo was created for this project as a sub-project of the [MDAnalysis] org at:
 
 [https://github.com/MDAnalysis/mdadash](https://github.com/MDAnalysis/mdadash)
 
@@ -58,7 +58,7 @@ The dashboard UI was designed and built as per the Wireframes discussed in [MDAn
 
 ### Widget Framework
 
-An extensible framework was built for Widgets based on [MDAnalysis/mdadash#2](https://github.com/MDAnalysis/mdadash/discussions/2) discussion. This is the framework used by all the built-in widgets and it also enables user-defined custom analysis widgets at runtime. More details about this framework can be found in the [Adding Custom Widgets](https://mdadash.readthedocs.io/en/v0.1.0/adding_custom_widgets.html) documentation.
+An extensible framework was built for Widgets based on [MDAnalysis/mdadash#2](https://github.com/MDAnalysis/mdadash/discussions/2) discussion. This is the framework used by all the built-in widgets and it also enables user-defined custom analysis widgets at runtime. More details about this framework can be found in the [Adding Custom Widgets] documentation.
 
 <div class="text-center">
   <figure>
@@ -102,7 +102,7 @@ A process based parallelization using `joblib` was chosen because all the analys
 
 ### Customizability
 
-[mdadash](https://github.com/MDAnalysis/mdadash) was built to be easily extendable by end-users for their own research needs. Here are some of those features that enabled this:
+[mdadash] was built to be easily extendable by end-users for their own research needs. Here are some of those features that enabled this:
 
 #### Custom code Widget
 
@@ -117,11 +117,11 @@ The custom code widget allows users to add their custom code to run as part of a
 
 #### Custom Analysis Widgets
 
-The common Widget Framework described above allows users to add their own custom analysis widgets to [mdadash](https://github.com/MDAnalysis/mdadash). The framework supports different run frequencies (every-frame / batch) and run modes (serial / parallel). There is support for dynamic input generation in the UI along with real-time handling of input changes with validation support. A set of lifecycle hooks helps custom analysis widgets integrate fully with the core dashboard functionality. More details can be found in the [Adding Custom Widgets](https://mdadash.readthedocs.io/en/v0.1.0/adding_custom_widgets.html) documentation.
+The common Widget Framework described above allows users to add their own custom analysis widgets to [mdadash]. The framework supports different run frequencies (every-frame / batch) and run modes (serial / parallel). There is support for dynamic input generation in the UI along with real-time handling of input changes with validation support. A set of lifecycle hooks helps custom analysis widgets integrate fully with the core dashboard functionality. More details can be found in the [Adding Custom Widgets] documentation.
 
 #### Integrated Notebook Interface
 
-An integrated Notebook interface from within the dashboard UI allows users to define any custom functions or Classes. The is support for code complete and inspect in the Notebook cells along with regular Notebook functionality like add / delete / re-order / execute cells. A 'Run on Launch' support for Notebooks allows the code to automatically run when [mdadash](https://github.com/MDAnalysis/mdadash) launches, enabling any custom code to be setup before use. There is also support to clone built-in analysis widget code directly into a new Notebook to allow customization. Any changes to Widget classes from the Notebooks automatically refresh any existing instances of that Widget.
+An integrated Notebook interface from within the dashboard UI allows users to define any custom functions or Classes. The is support for code complete and inspect in the Notebook cells along with regular Notebook functionality like add / delete / re-order / execute cells. A 'Run on Launch' support for Notebooks allows the code to automatically run when [mdadash] launches, enabling any custom code to be setup before use. There is also support to clone built-in analysis widget code directly into a new Notebook to allow customization. Any changes to Widget classes from the Notebooks automatically refresh any existing instances of that Widget.
 
 <div class="text-center">
   <figure>
@@ -143,12 +143,12 @@ Here are some details of the setup:
   - A 100% coverage has been maintained since the inception of the project
 - RTD is enabled to generate documentation as part of CI
   - [https://mdadash.readthedocs.io/](https://mdadash.readthedocs.io/)
-- The [DEVELOPMENT.md](https://github.com/MDAnalysis/mdadash/blob/main/DEVELOPMENT.md) page in the repo contains all the details to setup a developer environment for [mdadash](https://github.com/MDAnalysis/mdadash) for future contributors
+- The [DEVELOPMENT.md](https://github.com/MDAnalysis/mdadash/blob/main/DEVELOPMENT.md) page in the repo contains all the details to setup a developer environment for [mdadash] for future contributors
   - This includes instructions to run the tests, coverage, docs and GitHub actions locally before committing
 
 ### Packages
 
-[mdadash](https://github.com/MDAnalysis/mdadash) is available as a Python package for installation.
+[mdadash] is available as a Python package for installation.
 
 - Released packages are available as follows:
   - TestPyPI - [https://test.pypi.org/project/mdadash/](https://test.pypi.org/project/mdadash/)
@@ -161,13 +161,13 @@ Here are some details of the setup:
 
 ### Mini Workshop
 
-A [Mini Workshop](https://www.mdanalysis.org/2026/08/10/mdadash-mini-workshop-2026/) was conducted on August 20, 2026 with the help of the mentors and MDAnalysis org to introduce [mdadash](https://github.com/MDAnalysis/mdadash) to the community. More details about the workshop presentation and the interactive demo setup that allowed all the attendees to try out [mdadash](https://github.com/MDAnalysis/mdadash) can be found in the repo:
+A [Mini Workshop](https://www.mdanalysis.org/2026/08/10/mdadash-mini-workshop-2026/) was conducted on August 20, 2026 with the help of the mentors and MDAnalysis org to introduce [mdadash] to the community. More details about the workshop presentation and the interactive demo setup that allowed all the attendees to try out [mdadash] can be found in the repo:
 
 [https://github.com/PardhavMaradani/mdadash-mini-workshop-2026](https://github.com/PardhavMaradani/mdadash-mini-workshop-2026)
 
 ## Acknowledgements
 
-I would like to thank my mentors [Amru Thirumalaiswamy](https://github.com/amruthesht), [Oliver Beckstein](https://github.com/orbeckst), [Jeremy Leung](https://github.com/jeremyleung521) and [Matthias Heyden](https://github.com/HeydenLabASU) for guiding me throughout this project by providing valuable advice and feedback. The initial interactions during the community bonding period helped define the course of the project and regular interactions during the coding period helped me stay on track and make progress. A special thanks to [Jenna Swarthout Goddard](https://github.com/jennaswa) for help with setting up the mini workshop. I would also like to thank everyone at [MDAnalysis](https://www.mdanalysis.org) for being so warm, welcoming and providing me this opportunity as I continue my open source journey. Finally, a big thanks to Google and the GSoC team for this wonderful program that definitely helped me learn, grow and improve over the last couple of years.
+I would like to thank my mentors [Amru Thirumalaiswamy], [Oliver Beckstein], [Jeremy Leung] and [Matthias Heyden] for guiding me throughout this project by providing valuable advice and feedback. The initial interactions during the community bonding period helped define the course of the project and regular interactions during the coding period helped me stay on track and make progress. A special thanks to [Jenna Swarthout Goddard](https://github.com/jennaswa) for help with setting up the mini workshop. I would also like to thank everyone at [MDAnalysis] for being so warm, welcoming and providing me this opportunity as I continue my open source journey. Finally, a big thanks to Google and the GSoC team for this wonderful program that definitely helped me learn, grow and improve over the last couple of years.
 
 ## Appendix
 
@@ -187,3 +187,12 @@ I would like to thank my mentors [Amru Thirumalaiswamy](https://github.com/amrut
 | [Week 10](https://pardhavmaradani.github.io/posts/gsoc-2026-week-10/) | Custom code widget and Notebooks |
 | [Week 11](https://pardhavmaradani.github.io/posts/gsoc-2026-week-11/) | Misc fixes and additional built-in widgets |
 | [Week 12](https://pardhavmaradani.github.io/posts/gsoc-2026-week-12/) | Documentation |
+
+[mdadash]: https://github.com/MDAnalysis/mdadash
+[MDAnalysis]: https://www.mdanalysis.org
+[Amru Thirumalaiswamy]: https://github.com/amruthesht
+[Oliver Beckstein]: https://github.com/orbeckst
+[Jeremy Leung]: https://github.com/jeremyleung521
+[Matthias Heyden]: https://github.com/HeydenLabASU
+[Getting Started]: https://mdadash.readthedocs.io/en/latest/getting_started.html
+[Adding Custom Widgets]: https://mdadash.readthedocs.io/en/v0.1.0/adding_custom_widgets.html
