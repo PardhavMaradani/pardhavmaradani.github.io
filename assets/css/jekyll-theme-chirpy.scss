@@ -1,9 +1,0 @@
----
----
-@use 'main';
-
-@media (max-width: 768px) {
-  main h1, main h2, main h3, main h4, main h5, main h6 {
-    a { display: none !important; }
-  }
-}
